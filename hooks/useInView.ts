@@ -28,3 +28,22 @@ export function useInViewOnce(ref: RefObject<Element>, rootMargin = "200px"): bo
 
   return seen;
 }
+
+/** Live visibility of an element (true while any part is in the viewport). */
+export function useInView(ref: RefObject<Element>): boolean {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref]);
+
+  return visible;
+}

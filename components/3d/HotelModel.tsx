@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, type ReactNode } from "react";
+import { Suspense, useEffect, useMemo, type ReactNode } from "react";
 import { useGLTF } from "@react-three/drei";
 import { Mesh } from "three";
 import { withBase } from "@/lib/assets";
@@ -25,7 +25,11 @@ function GltfModel({
   position = [0, 0, 0],
   rotation = [0, 0, 0],
 }: Pick<HotelModelProps, "path" | "scale" | "position" | "rotation">) {
-  const { scene } = useGLTF(path);
+  const { scene: cachedScene } = useGLTF(path);
+  // A GLTF loader caches its scene. Clone the Object3D tree before mounting so
+  // separate viewers never try to re-parent the same scene instance. Geometry,
+  // materials and textures remain shared and must not be disposed here.
+  const scene = useMemo(() => cachedScene.clone(true), [cachedScene]);
 
   useEffect(() => {
     scene.traverse((obj) => {
@@ -35,6 +39,11 @@ function GltfModel({
       }
     });
   }, [scene]);
+
+  // useGLTF caches the parsed scene and its GPU resources. Do not dispose of
+  // geometries, materials or textures here: another mounted view (or a later
+  // visit to this view) may reuse the same cached assets. drei manages the
+  // loader cache; shared resources remain valid across view transitions.
 
   return <primitive object={scene} scale={scale} position={position} rotation={rotation} />;
 }

@@ -25,3 +25,35 @@ export interface CameraPreset {
   position: [number, number, number];
   target: [number, number, number];
 }
+
+export type RoomCategory = "standard" | "deluxe" | "suite";
+
+export type PresetId =
+  | "overview"
+  | "front"
+  | "aerial"
+  | "side"
+  | "angled"
+  | "top"
+  | "corner";
+
+export type HotspotId = "tower" | "podium";
+
+export interface CameraCommand {
+  type: "zoom-in" | "zoom-out" | "reset";
+  /** Increment to re-fire the same command type. */
+  id: number;
+}
+
+/**
+ * Text used inside the R3F Canvas. React context does not cross the Canvas
+ * boundary, so the UI layer resolves translations and passes them down.
+ */
+export interface SceneLabels {
+  loading: string;
+  placeholderBadge: string;
+  ariaLabel: string;
+  tower: string;
+  podium: string;
+  roomMarker: (n: number) => string;
+}

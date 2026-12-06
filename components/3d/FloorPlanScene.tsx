@@ -1,21 +1,22 @@
 "use client";
 
-import { MODEL_PATHS } from "@/lib/models";
+import { floorModelPath } from "@/lib/models";
+import type { SceneLabels } from "@/types";
 import { HotelModel } from "./HotelModel";
-import { PlaceholderFloor } from "./Placeholders";
+import { ConceptualFloorPlate } from "./Placeholders";
 
 interface Props {
-  loadingLabel: string;
-  placeholderBadge: string;
+  floorIndex: number;
+  labels: SceneLabels;
 }
 
-/** Floor plan view. Loads /models/floors/floor-01.glb when present. */
-export function FloorPlanScene({ loadingLabel, placeholderBadge }: Props) {
+/** Floor geometry only. Loads /models/floors/floor-NN.glb or a conceptual slab. */
+export function FloorPlanScene({ floorIndex, labels }: Props) {
   return (
     <HotelModel
-      path={MODEL_PATHS.floor}
-      loadingLabel={loadingLabel}
-      placeholder={<PlaceholderFloor badge={placeholderBadge} />}
+      path={floorModelPath(floorIndex)}
+      loadingLabel={labels.loading}
+      placeholder={<ConceptualFloorPlate badge={labels.placeholderBadge} />}
     />
   );
 }

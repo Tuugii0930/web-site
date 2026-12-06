@@ -57,3 +57,11 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Virtual tour: fill the screen in fullscreen mode. */
+.tour-stage:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  aspect-ratio: auto;
+  border: 0;
+}

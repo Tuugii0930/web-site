@@ -150,6 +150,59 @@ export const en: Dictionary = {
     mapNote: "The exact map position will be refined once the address is verified.",
     openMap: "Search on Google Maps",
   },
+  tour: {
+    navLabel: "Virtual tour views",
+    back: "Back",
+    backToExterior: "Back to exterior",
+    backToFloors: "Back to floors",
+    conceptTag: "Concept · demo",
+    conceptBanner:
+      "Conceptual / demo visualisation. It does not represent the real building, floors or room layout.",
+    officialModelNote:
+      "An official model is loaded. Detailed floor and room information will be connected once confirmed by the hotel.",
+    announceView: "View: {view}",
+    loadingScene: "Preparing the 3D scene",
+    controls: {
+      label: "Camera controls",
+      reset: "Reset camera",
+      zoomIn: "Zoom in",
+      zoomOut: "Zoom out",
+      fullscreen: "Fullscreen",
+      exitFullscreen: "Exit fullscreen",
+      presetsLabel: "Camera presets",
+    },
+    presets: {
+      overview: "Overview",
+      front: "Front",
+      aerial: "Aerial",
+      side: "Side",
+      angled: "Angled",
+      top: "Top",
+      corner: "Corner",
+    },
+    exterior: {
+      towerHotspot: "Explore floors (concept)",
+      podiumHotspot: "Move closer to the base (concept)",
+    },
+    floors: {
+      selectorLabel: "Select floor",
+      floorLabel: "Concept floor {n}",
+      roomMarker: "Demo room {n}",
+      hint: "Select a room marker to see its information.",
+      demoNote:
+        "Floor count and room positions are sample (demo) data and are not the hotel's real plan.",
+    },
+    room: {
+      categoryLabel: "Room category",
+      conceptBody:
+        "This is a conceptual visualisation. Room size, furniture and equipment details will be added once confirmed by the hotel.",
+      viewInterior: "View interior",
+      closePanel: "Close information",
+      demoRoomEyebrow: "Demo room",
+      demoRoomBody:
+        "This marker is a sample and does not represent a real room position. Category: {category}.",
+    },
+  },
   footer: {
     note: "Redesign concept. Not the official website.",
     rights: "All rights belong to their respective owners.",
