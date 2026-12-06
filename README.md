@@ -102,3 +102,15 @@ intentionally not shown until confirmed.
 - Conference/event hall details and photos
 - Architectural references (CAD/BIM/drawings) to produce the GLB models
 - Logo files and brand guidelines, if they should replace the text logotype
+
+## Deploy to GitHub Pages
+
+The site is a static export (`output: "export"`). A GitHub Actions workflow
+(`.github/workflows/deploy.yml`) builds and publishes it on every push to `main`.
+
+1. Push this project to the **root** of the repository (`package.json` must be at the top level).
+2. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. Push to `main`; the site appears at `https://USER.github.io/REPO/`.
+
+Do not use "Deploy from a branch": GitHub would only render the README.
+For a local build with a base path: `NEXT_PUBLIC_BASE_PATH=/REPO npm run build`.

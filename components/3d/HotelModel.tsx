@@ -3,6 +3,7 @@
 import { Suspense, useEffect, type ReactNode } from "react";
 import { useGLTF } from "@react-three/drei";
 import { Mesh } from "three";
+import { withBase } from "@/lib/assets";
 import { useModelAvailable } from "@/hooks/useModelAvailable";
 import { ModelErrorBoundary } from "./ModelErrorBoundary";
 import { ModelLoader } from "./ModelLoader";
@@ -45,7 +46,8 @@ function GltfModel({
  *  - load error    -> placeholder
  * Swap the file in /public/models to replace the model; no code changes.
  */
-export function HotelModel({ path, placeholder, loadingLabel, ...transform }: HotelModelProps) {
+export function HotelModel({ path: rawPath, placeholder, loadingLabel, ...transform }: HotelModelProps) {
+  const path = withBase(rawPath);
   const status = useModelAvailable(path);
 
   if (status === "checking") return null;

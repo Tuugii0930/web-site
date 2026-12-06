@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLocale } from "@/components/LocaleProvider";
+import { withBase } from "@/lib/assets";
 import { cn } from "@/lib/utils";
 
 interface ImageSlotProps {
@@ -38,7 +39,7 @@ export function ImageSlot({ src, alt, className, priority, slotLabel }: ImageSlo
         // eslint-disable-next-line @next/next/no-img-element
         <img
           ref={imgRef}
-          src={src}
+          src={withBase(src)}
           alt={alt}
           loading={priority ? "eager" : "lazy"}
           decoding="async"
