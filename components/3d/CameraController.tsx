@@ -16,6 +16,11 @@ interface CameraControllerProps {
   duration?: number;
 }
 
+interface ControlsEvents {
+  addEventListener(type: string, listener: () => void): void;
+  removeEventListener(type: string, listener: () => void): void;
+}
+
 const ZOOM_IN = 0.72;
 const ZOOM_OUT = 1.38;
 
@@ -68,7 +73,9 @@ export function CameraController({
 
   // Cancel the animation as soon as the user grabs the scene.
   useEffect(() => {
-    const controls = controlsRef.current;
+    // three-stdlib types its event map as empty, so the "start" event is
+    // typed through a minimal local interface.
+    const controls = controlsRef.current as unknown as ControlsEvents | null;
     if (!controls) return;
     const stop = () => tweenRef.current?.kill();
     controls.addEventListener("start", stop);
